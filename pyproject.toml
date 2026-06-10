@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dead-code-detector"
+version = "1.0.0"
+description = "智能死代码检测 — AST 解析 + git blame 时效分析，找出可以安全删除的代码"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+keywords = ["dead-code", "static-analysis", "refactoring", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "typer>=0.9",
+    "rich>=13.0",
+]
+
+[project.scripts]
+deadcode = "dead_code_detector.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/yang7seven/dead-code-detector"
+Repository = "https://github.com/yang7seven/dead-code-detector"
+Issues = "https://github.com/yang7seven/dead-code-detector/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
